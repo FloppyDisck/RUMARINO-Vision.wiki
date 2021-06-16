@@ -1,0 +1,38 @@
+# About our Docker
+RUMARINO Vision currently works on maintaining and optimizing a docker image to make our members life easier when setting up our complex dependencies. This serves us as a build environment where we don't have to worry about setup process or be concerned with reproducibility 
+
+### Dependencies
+Currently we aim to have one Dockerfile containerize all dependencies but the required NVIDIA drivers to run the project. This means the Dockerfile builds:
+* OpenCV
+* ZED SDK
+* Darknet
+* CUDA/CUDNN 
+* [cpp-httplib](https://github.com/yhirose/cpp-httplib)
+* [nlohmann's json](https://github.com/nlohmann/json)
+
+# User guide
+In order for members to use the docker without having to learn its internals or quirks in detail, we've made a small python CLI to interact with basic functionality. These commands are simply wrappers around calling the docker directly.
+
+When first using the script, you can see its help message to get familiar with its parameters
+
+`hydrus --help`
+
+The docker primarily concerns itself with building the project, so when you wish to build it in your current directory. 
+
+`hydrus build` 
+
+If you wish to use another directory, you can use it's designated parameter
+
+`hydrus build -d {directory}`
+
+> `docker container run --name hydrus --publish 8080:8080 -i -v {args.directory}:/RUMARINO hydrus_testing`
+
+The script also offers an interactive mode, giving you a shell into the docker container for whatever purpose the user wants. 
+
+`hydrus interactive -d {directory}` 
+
+> `docker container run --name hydrus --rm --publish 8080:8080 -it -v {args.directory}:/RUMARINO hydrus_testing bash`
+
+Finally, the docker offers a run mode, where it runs as if you were calling it from regular use.
+
+**CURRENTLY NOT IMPLEMENTED**
