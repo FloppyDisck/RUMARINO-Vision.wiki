@@ -1,6 +1,8 @@
 # About our Docker
 RUMARINO Vision currently works on maintaining and optimizing a docker image to make our members life easier when setting up our complex dependencies. This serves us as a build environment where we don't have to worry about setup process or be concerned with reproducibility 
 
+[Link to dockerhub](https://hub.docker.com/repository/docker/xv1r/hydrus-build-env)
+
 ### Dependencies
 Currently we aim to have one Dockerfile containerize all dependencies but the required NVIDIA drivers to run the project. This means the Dockerfile builds:
 * OpenCV
