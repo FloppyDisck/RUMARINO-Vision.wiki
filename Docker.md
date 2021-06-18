@@ -3,6 +3,30 @@ RUMARINO Vision currently works on maintaining and optimizing a docker image to 
 
 [Link to dockerhub](https://hub.docker.com/repository/docker/xv1r/hydrus-build-env)
 
+### Installation
+In order for docker to be able to detect the required NVIDIA drivers, nvidia-docker must be installed. The following script installs **both** docker and nvidia-docker. For more detailed information, see the [Installation Guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html)
+
+> #!/bin/bash
+>
+> #docker convenience script
+>
+> curl https://get.docker.com | sh && sudo systemctl --now enable docker
+>
+> distribution=$(. /etc/os-release;echo $ID$VERSION_ID) \
+>         && curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-    key add - \
+>       && curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvid    ia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
+>
+> sudo apt-get update
+> sudo apt-get install -y nvidia-docker2
+>
+> #restart the docker daemon to complete installation
+>
+> sudo systemctl restart docker
+>
+> #test if installed
+>
+> sudo docker run --rm --gpus all nvidia/cuda:11.0-base nvidia-smi
+
 ### Dependencies
 Currently we aim to have one Dockerfile containerize all dependencies but the required NVIDIA drivers to run the project. This means the Dockerfile builds:
 * OpenCV
