@@ -4,7 +4,11 @@ RUMARINO Vision currently works on maintaining and optimizing a docker image to 
 [Link to dockerhub](https://hub.docker.com/repository/docker/xv1r/hydrus-build-env)
 
 ### Installation
-In order for docker to be able to detect the required NVIDIA drivers, nvidia-docker must be installed. The following script installs **both** docker and nvidia-docker. For more detailed information, see the [Installation Guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html)
+In order for docker to be able to detect the required NVIDIA drivers, nvidia-docker must be installed. The script below installs **both** docker and nvidia-docker. For more detailed information, see the [Installation Guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html)
+
+For WSL users, see the [WSL user guide for setting up cuda](https://docs.nvidia.com/cuda/wsl-user-guide/index.html) as a reference for getting WSL to identify your drivers. 
+
+#### Script
 
 > #!/bin/bash
 >
