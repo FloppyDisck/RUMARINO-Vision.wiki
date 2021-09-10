@@ -16,7 +16,7 @@ For WSL users, see the [WSL user guide for setting up cuda](https://docs.nvidia.
 >
 > curl https://get.docker.com | sh && sudo systemctl --now enable docker
 >
-> distribution=$(. /etc/os-release;echo ubuntu$VERSION_ID) \
+> distribution=$(. /etc/os-release;echo ubuntu20.04) \
 >       && curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add - \
 >       && curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
 >
