@@ -55,13 +55,13 @@ If you wish to use another directory, you can use it's designated parameter
 
 `hydrus build -d {directory}`
 
-> `docker container run --name hydrus --publish 8080:8080 -i -v {args.directory}:/RUMARINO hydrus_testing`
+> `docker container run --name hydrus --publish 8080:8080 -i -v {args.directory}:/RUMARINO {image}`
 
 The script also offers an interactive mode, giving you a shell into the docker container for whatever purpose the user wants. 
 
 `hydrus interactive -d {directory}` 
 
-> `docker container run --name hydrus --rm --publish 8080:8080 -it -v {args.directory}:/RUMARINO hydrus_testing bash`
+> `docker container run --name hydrus --rm --publish 8080:8080 -it -v {args.directory}:/RUMARINO {image} bash`
 
 Finally, the docker offers a run mode, where it runs as if you were calling it from regular use.
 
